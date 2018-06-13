@@ -14,6 +14,7 @@ cmsDriver.py fragment.py -s GEN,SIM -n 100 --conditions auto:mc --filein file:sl
 The file will create and run configuration file testi11.py which contains GENeration and SIMulation steps for 100 events that use slr.lhe as input. The output will be saved in slrTesti.root -file.
 
 ------
+#### fragment.py
 
 The first argument, fragment.py, is a python file that is used to load the generator and its options to the configuration file. When reading .lhe file as input, this fragment is mandatory. The contents of the fragment will be described in more detail in another page.
 
@@ -21,9 +22,16 @@ By default the folder the fragment is assumed to be in is `src/Configuration/Gen
 
 -------
 
+#### -s 
 
+This argument defines the steps to be implemented in the run. So far, the options GEN, SIM, DIGI and RECO they appear to be working.
 
+What each of these files does in the configuration file, it includes the corresponding initializations and then the corresponding step in the procedure. In the config file, the steps are found close to the end of the file.
 
+|Step | Code | 
+|:---: | :---- |
+-GEN | `process.generation_step = cms.Path(process.pgen)`
+-SIM | `process.simulation_step = cms.Path(process.psim)
 
 
 
